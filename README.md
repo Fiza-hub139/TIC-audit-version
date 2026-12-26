@@ -1,8 +1,6 @@
 <div align="center">
 
-# 🚀 TECH IT COMMUNITY
-
-**Empowering Through Skills**
+# 🚀 TECH IT COMMUNITY - Empowering Through Skills
 
 A modern, professional, and fully responsive educational and technology organization website built with React.js and Tailwind CSS.
 
