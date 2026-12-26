@@ -1,0 +1,927 @@
+import { useState } from 'react';
+import { Link } from 'react-router-dom';
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Award,
+  BookOpen,
+  Briefcase,
+  Calendar,
+  CheckCircle2,
+  ChevronDown,
+  ChevronUp,
+  Code2,
+  Compass,
+  Eye,
+  Flag,
+  FolderGit2,
+  GitBranch,
+  GraduationCap,
+  Handshake,
+  Layers,
+  Lightbulb,
+  Rocket,
+  ShieldCheck,
+  Sparkles,
+  Target,
+  TrendingUp,
+  Users,
+  Wrench,
+} from 'lucide-react';
+
+const missionVision = [
+  {
+    title: 'Our Mission',
+    description:
+      'Provide accessible, structured learning opportunities that combine skill development, practical experience, and mentorship—empowering students to grow into confident professionals.',
+    icon: Target,
+    accent: 'from-indigo-50 to-white',
+  },
+  {
+    title: 'Our Vision',
+    description:
+      'Build a skilled, innovative, and collaborative technology community that supports long-term career growth and opens meaningful doors for aspiring technologists.',
+    icon: Eye,
+    accent: 'from-slate-50 to-white',
+  },
+];
+
+const coreValues = [
+  {
+    title: 'Innovation',
+    description: 'Encouraging creativity, experimentation, and thoughtful new ideas.',
+    icon: Lightbulb,
+  },
+  {
+    title: 'Learning',
+    description: 'Promoting continuous study, curiosity, and steady improvement.',
+    icon: BookOpen,
+  },
+  {
+    title: 'Collaboration',
+    description: 'Building a supportive, open community where peers lift each other up.',
+    icon: Handshake,
+  },
+  {
+    title: 'Integrity',
+    description: 'Maintaining honesty, transparency, and professionalism in every interaction.',
+    icon: ShieldCheck,
+  },
+  {
+    title: 'Excellence',
+    description: 'Striving for clarity, rigor, and quality in every learning experience.',
+    icon: Award,
+  },
+  {
+    title: 'Empowerment',
+    description: 'Helping individuals discover their strengths and develop lasting potential.',
+    icon: Sparkles,
+  },
+];
+
+const whatWeDo = [
+  {
+    title: 'Learning & Mentorship',
+    description: 'Guided tracks, code reviews, and structured support for growing builders.',
+    icon: GraduationCap,
+    to: '/programs',
+  },
+  {
+    title: 'Internship Opportunities',
+    description: 'Hands-on exposure to scoped tasks, workflows, and team collaboration.',
+    icon: Briefcase,
+    to: '/internships',
+  },
+  {
+    title: 'Project Consultation',
+    description: 'Technical reviews, architecture guidance, and practical planning support.',
+    icon: Lightbulb,
+    to: '/consultation',
+  },
+  {
+    title: 'Technical Workshops',
+    description: 'Focused sessions covering modern tools, patterns, and debugging habits.',
+    icon: Wrench,
+    to: '/workshops',
+  },
+  {
+    title: 'Community Building',
+    description: 'Peer discussions, study circles, and shared momentum across skill levels.',
+    icon: Users,
+    to: '/contact',
+  },
+  {
+    title: 'Career Development',
+    description: 'Portfolio framing, communication habits, and long-term readiness.',
+    icon: TrendingUp,
+    to: '/programs',
+  },
+];
+
+const whyChooseUs = [
+  {
+    title: 'Practical, Skill-Based Learning',
+    description: 'Exercises and milestones anchored in real engineering and design tasks.',
+    icon: Code2,
+  },
+  {
+    title: 'Guidance & Mentorship Opportunities',
+    description: 'Constructive feedback loops to help learners unblock and refine work.',
+    icon: Compass,
+  },
+  {
+    title: 'Real-World Project Experience',
+    description: 'Scoped builds that emphasize structure, trade-offs, and documentation.',
+    icon: Layers,
+  },
+  {
+    title: 'Collaborative Learning Environment',
+    description: 'Peer accountability, shared notes, and respectful technical dialogue.',
+    icon: Users,
+  },
+  {
+    title: 'Technical & Professional Development',
+    description: 'Balancing tooling fluency with clear writing and presentation habits.',
+    icon: Rocket,
+  },
+  {
+    title: 'Career-Focused Learning Approach',
+    description: 'Structured growth toward internships and roles without hype or guarantees.',
+    icon: Target,
+  },
+];
+
+const journeyMilestones = [
+  {
+    date: '[Date Placeholder]',
+    title: 'Organization Founded',
+    description: 'Editable milestone: initial vision and foundational structure established.',
+    icon: Flag,
+  },
+  {
+    date: '[Date Placeholder]',
+    title: 'Community Development',
+    description: 'Editable milestone: early member channels, discussions, and peer support.',
+    icon: Users,
+  },
+  {
+    date: '[Date Placeholder]',
+    title: 'Learning Programs Introduced',
+    description: 'Editable milestone: structured tracks and workshop formats drafted.',
+    icon: BookOpen,
+  },
+  {
+    date: '[Date Placeholder]',
+    title: 'Mentorship Initiatives',
+    description: 'Editable milestone: review workflows and mentor-guided milestones.',
+    icon: GitBranch,
+  },
+  {
+    date: '[Future Placeholder]',
+    title: 'Future Goals',
+    description: 'Editable milestone: expanding regional cohorts, labs, and open resources.',
+    icon: Rocket,
+  },
+];
+
+const communityHighlights = [
+  'Students learning together across tracks',
+  'Knowledge sharing through notes and walkthroughs',
+  'Peer-to-peer collaboration and debugging help',
+  'Mentorship and structured feedback loops',
+  'Group projects and shared teamwork habits',
+  'Networking and long-term professional connections',
+];
+
+const impactStats = [
+  {
+    label: 'Students Supported',
+    value: 'XX+',
+    note: 'Editable placeholder',
+    icon: GraduationCap,
+  },
+  {
+    label: 'Learning Programs',
+    value: 'XX+',
+    note: 'Editable placeholder',
+    icon: BookOpen,
+  },
+  {
+    label: 'Projects Completed',
+    value: 'XX+',
+    note: 'Editable placeholder',
+    icon: FolderGit2,
+  },
+  {
+    label: 'Community Members',
+    value: 'XX+',
+    note: 'Editable placeholder',
+    icon: Calendar,
+  },
+];
+
+const approachStages = [
+  {
+    step: '01',
+    title: 'Learn',
+    description: 'Develop essential technical and professional knowledge with clear foundations.',
+    icon: BookOpen,
+  },
+  {
+    step: '02',
+    title: 'Practice',
+    description: 'Apply concepts through guided exercises, reviews, and iterative problem-solving.',
+    icon: Wrench,
+  },
+  {
+    step: '03',
+    title: 'Build',
+    description: 'Create projects and gain hands-on experience across realistic requirements.',
+    icon: Layers,
+  },
+  {
+    step: '04',
+    title: 'Grow',
+    description: 'Improve skills, confidence, and career readiness alongside a supportive network.',
+    icon: TrendingUp,
+  },
+];
+
+const faqs = [
+  {
+    question: 'What is this organization about?',
+    answer:
+      'It is an educational and technology-focused initiative supporting learners through structured programs, mentorship, internships, consultation, workshops, and community collaboration.',
+  },
+  {
+    question: 'Who can join the community?',
+    answer:
+      'Students, aspiring developers, designers, and curious builders looking for practical growth and peer support can connect with the community.',
+  },
+  {
+    question: 'What learning opportunities do you offer?',
+    answer:
+      'Explore Learning & Mentorship tracks on /programs, live sessions on /workshops, practical exposure on /internships, and technical guidance on /consultation.',
+  },
+  {
+    question: 'Do you provide mentorship?',
+    answer:
+      'Mentorship-focused guidance and review workflows are part of the program model; specific mentor assignments and schedules are confirmed per cohort.',
+  },
+  {
+    question: 'Are internship opportunities available?',
+    answer:
+      'Visit the Internships page (/internships) for current details and application updates as opportunities open.',
+  },
+  {
+    question: 'Can beginners join your programs?',
+    answer:
+      'Yes—many tracks and community discussions welcome beginners, with clear progression into intermediate and advanced topics.',
+  },
+  {
+    question: 'How can I become part of the community?',
+    answer:
+      'Head to the Contact page (/contact) to express interest, ask questions, and receive community onboarding details.',
+  },
+  {
+    question: 'How can I contact the organization?',
+    answer:
+      'Use the Contact route (/contact) or the footer contact details to reach the team directly.',
+  },
+];
+
+const About = () => {
+  const [openFaqIndex, setOpenFaqIndex] = useState(0);
+
+  const toggleFaq = (index) => {
+    setOpenFaqIndex((prev) => (prev === index ? -1 : index));
+  };
+
+  return (
+    <main className="w-full overflow-x-hidden bg-white text-slate-700">
+      {/* 1. Hero Section */}
+      <section className="relative overflow-hidden border-b border-slate-200 bg-gradient-to-b from-indigo-50/75 via-white to-white">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(#cbd5e1_1px,transparent_1px)] [background-size:20px_20px] opacity-35"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-24 right-0 h-80 w-80 rounded-full bg-indigo-200/40 blur-3xl"
+        />
+
+        <div className="relative mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-4 py-16 sm:px-6 lg:grid-cols-12 lg:gap-10 lg:px-8 lg:py-24">
+          <div className="space-y-6 motion-safe:animate-fade-in lg:col-span-7">
+            <div className="inline-flex items-center gap-2 rounded-full border border-indigo-200 bg-white/95 px-3.5 py-1.5 text-xs font-semibold text-indigo-700 shadow-2xs">
+              <Sparkles className="h-3.5 w-3.5" />
+              <span>Who We Are</span>
+            </div>
+
+            <h1 className="text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl lg:text-6xl">
+              Empowering the Next Generation of{' '}
+              <span className="bg-gradient-to-r from-indigo-600 to-indigo-500 bg-clip-text text-transparent">
+                Innovators.
+              </span>
+            </h1>
+
+            <p className="max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg">
+              We are committed to practical learning, thoughtful mentorship,
+              collaborative building, and long-term career development for
+              students and aspiring technologists.
+            </p>
+
+            <div className="flex flex-wrap items-center gap-3.5 pt-1">
+              <Link
+                to="/programs"
+                className="inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-5 py-3 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
+              >
+                <span>Explore Our Programs</span>
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+
+              <Link
+                to="/contact"
+                className="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-800 shadow-2xs transition-all duration-200 hover:border-indigo-300 hover:bg-indigo-50/60 hover:text-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
+              >
+                <span>Join Our Community</span>
+              </Link>
+            </div>
+          </div>
+
+          <div className="lg:col-span-5">
+            <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-lg ring-1 ring-slate-900/5 transition-transform duration-300 hover:-translate-y-1">
+              <div className="flex items-center justify-between border-b border-slate-100 pb-4">
+                <div className="flex items-center gap-3">
+                  <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-600 text-white">
+                    <Users className="h-5 w-5" />
+                  </span>
+                  <div>
+                    <p className="text-sm font-semibold text-slate-900">
+                      Ecosystem Pillars
+                    </p>
+                    <p className="text-xs text-slate-500">
+                      Education, mentorship &amp; teamwork
+                    </p>
+                  </div>
+                </div>
+                <span className="rounded-md bg-indigo-50 px-2.5 py-1 text-xs font-semibold text-indigo-700">
+                  About
+                </span>
+              </div>
+
+              <div className="mt-5 grid grid-cols-2 gap-3">
+                <div className="rounded-xl border border-slate-100 bg-slate-50/80 p-3.5">
+                  <BookOpen className="h-5 w-5 text-indigo-600" />
+                  <p className="mt-2 text-xs font-semibold text-slate-900">
+                    Structured Tracks
+                  </p>
+                </div>
+                <div className="rounded-xl border border-slate-100 bg-slate-50/80 p-3.5">
+                  <Handshake className="h-5 w-5 text-indigo-600" />
+                  <p className="mt-2 text-xs font-semibold text-slate-900">
+                    Peer Support
+                  </p>
+                </div>
+                <div className="rounded-xl border border-slate-100 bg-slate-50/80 p-3.5">
+                  <Layers className="h-5 w-5 text-indigo-600" />
+                  <p className="mt-2 text-xs font-semibold text-slate-900">
+                    Applied Builds
+                  </p>
+                </div>
+                <div className="rounded-xl border border-slate-100 bg-slate-50/80 p-3.5">
+                  <Compass className="h-5 w-5 text-indigo-600" />
+                  <p className="mt-2 text-xs font-semibold text-slate-900">
+                    Clear Direction
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 2. Introduction Section */}
+      <section className="py-16 sm:py-20 lg:py-24">
+        <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+          <div className="space-y-5 lg:col-span-6">
+            <p className="text-xs font-semibold uppercase tracking-wider text-indigo-600">
+              Introduction
+            </p>
+            <h2 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
+              Helping Students Turn Potential Into Real Capability
+            </h2>
+            <p className="text-base leading-relaxed text-slate-600">
+              BrandName brings together guided programs, collaborative
+              workshops, internships, and consultation to help learners build
+              both technical fluency and professional habits.
+            </p>
+            <p className="text-base leading-relaxed text-slate-600">
+              By emphasizing practical learning, mentorship, innovation, and
+              teamwork, we prepare participants to navigate real-world scoping,
+              code reviews, and evolving engineering challenges.
+            </p>
+            <div className="pt-2">
+              <Link
+                to="/workshops"
+                className="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-slate-900 transition-colors duration-200 hover:border-indigo-300 hover:bg-indigo-50 hover:text-indigo-700"
+              >
+                <span>Learn More</span>
+                <ArrowUpRight className="h-4 w-4" />
+              </Link>
+            </div>
+          </div>
+
+          <div className="lg:col-span-6">
+            <div className="rounded-2xl border border-slate-200 bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 p-8 text-white shadow-md">
+              <div className="space-y-4">
+                <div className="flex items-start gap-3.5 rounded-xl border border-white/10 bg-white/5 p-4">
+                  <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-indigo-300" />
+                  <div>
+                    <h3 className="text-sm font-semibold">Practical Learning</h3>
+                    <p className="mt-1 text-xs leading-relaxed text-slate-300">
+                      Reinforce fundamentals through active implementation and feedback.
+                    </p>
+                  </div>
+                </div>
+                <div className="flex items-start gap-3.5 rounded-xl border border-white/10 bg-white/5 p-4">
+                  <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-indigo-300" />
+                  <div>
+                    <h3 className="text-sm font-semibold">Mentorship &amp; Innovation</h3>
+                    <p className="mt-1 text-xs leading-relaxed text-slate-300">
+                      Test ideas early with structured critiques and collaborative peers.
+                    </p>
+                  </div>
+                </div>
+                <div className="flex items-start gap-3.5 rounded-xl border border-white/10 bg-white/5 p-4">
+                  <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-indigo-300" />
+                  <div>
+                    <h3 className="text-sm font-semibold">Real-World Readiness</h3>
+                    <p className="mt-1 text-xs leading-relaxed text-slate-300">
+                      Practice communication, documentation, and delivery across teams.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 3. Our Mission & Vision Section */}
+      <section className="border-y border-slate-200 bg-slate-50 py-16 sm:py-20 lg:py-24">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-2xl text-center">
+            <p className="text-xs font-semibold uppercase tracking-wider text-indigo-600">
+              Direction
+            </p>
+            <h2 className="mt-2 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
+              Our Mission &amp; Vision
+            </h2>
+          </div>
+
+          <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
+            {missionVision.map((item) => {
+              const Icon = item.icon;
+              return (
+                <article
+                  key={item.title}
+                  className={`flex h-full flex-col rounded-2xl border border-slate-200 bg-gradient-to-br ${item.accent} p-8 shadow-2xs transition-all duration-200 hover:-translate-y-1 hover:border-indigo-200 hover:shadow-md`}
+                >
+                  <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-indigo-600 text-white shadow-sm">
+                    <Icon className="h-6 w-6" />
+                  </div>
+                  <h3 className="mt-5 text-2xl font-semibold text-slate-900">
+                    {item.title}
+                  </h3>
+                  <p className="mt-3 text-base leading-relaxed text-slate-600">
+                    {item.description}
+                  </p>
+                </article>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* 4. Our Core Values Section */}
+      <section className="py-16 sm:py-20 lg:py-24">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-2xl text-center">
+            <p className="text-xs font-semibold uppercase tracking-wider text-indigo-600">
+              Core Values
+            </p>
+            <h2 className="mt-2 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
+              Principles That Guide Our Work
+            </h2>
+          </div>
+
+          <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {coreValues.map((value) => {
+              const Icon = value.icon;
+              return (
+                <article
+                  key={value.title}
+                  className="rounded-2xl border border-slate-200 bg-white p-6 shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:border-indigo-200 hover:bg-indigo-50/20"
+                >
+                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600">
+                    <Icon className="h-5 w-5" />
+                  </div>
+                  <h3 className="mt-4 text-lg font-semibold text-slate-900">
+                    {value.title}
+                  </h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-slate-600">
+                    {value.description}
+                  </p>
+                </article>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* 5. What We Do Section */}
+      <section className="border-y border-slate-200 bg-slate-50 py-16 sm:py-20 lg:py-24">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-2xl text-center">
+            <p className="text-xs font-semibold uppercase tracking-wider text-indigo-600">
+              What We Do
+            </p>
+            <h2 className="mt-2 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
+              Core Activities Across the Platform
+            </h2>
+          </div>
+
+          <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {whatWeDo.map((activity) => {
+              const Icon = activity.icon;
+              return (
+                <article
+                  key={activity.title}
+                  className="flex h-full flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:border-indigo-200"
+                >
+                  <div>
+                    <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600">
+                      <Icon className="h-5 w-5" />
+                    </div>
+                    <h3 className="mt-4 text-lg font-semibold text-slate-900">
+                      {activity.title}
+                    </h3>
+                    <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                      {activity.description}
+                    </p>
+                  </div>
+
+                  <div className="mt-5 pt-2">
+                    <Link
+                      to={activity.to}
+                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-indigo-600 transition-colors hover:text-indigo-700"
+                    >
+                      <span>Explore More</span>
+                      <ArrowRight className="h-4 w-4" />
+                    </Link>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* 6. Why Choose Us Section */}
+      <section className="py-16 sm:py-20 lg:py-24">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+            <div className="max-w-2xl">
+              <p className="text-xs font-semibold uppercase tracking-wider text-indigo-600">
+                Why Choose Us
+              </p>
+              <h2 className="mt-2 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
+                Built Around Substance, Not Shortcuts
+              </h2>
+            </div>
+            <p className="max-w-md text-sm text-slate-500">
+              Focused on durable skills and collaboration rather than
+              unsupported promises or guarantees.
+            </p>
+          </div>
+
+          <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {whyChooseUs.map((item) => {
+              const Icon = item.icon;
+              return (
+                <div
+                  key={item.title}
+                  className="rounded-2xl border border-slate-200 bg-white p-6 transition-all duration-200 hover:border-indigo-200"
+                >
+                  <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600">
+                    <Icon className="h-5 w-5" />
+                  </div>
+                  <h3 className="mt-4 text-base font-semibold text-slate-900">
+                    {item.title}
+                  </h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-slate-600">
+                    {item.description}
+                  </p>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* 7. Our Journey / Growth Section (Vertical on mobile, horizontal on desktop) */}
+      <section className="border-y border-slate-200 bg-slate-50 py-16 sm:py-20 lg:py-24">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-2xl text-center">
+            <p className="text-xs font-semibold uppercase tracking-wider text-indigo-600">
+              Our Journey
+            </p>
+            <h2 className="mt-2 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
+              Editable Growth Milestones
+            </h2>
+            <p className="mt-2 text-sm text-slate-500">
+              Placeholder timeline—update dates and notes once official history is
+              published.
+            </p>
+          </div>
+
+          <div className="relative mt-12">
+            {/* Desktop connecting line */}
+            <div
+              aria-hidden="true"
+              className="hidden lg:block lg:absolute lg:left-0 lg:right-0 lg:top-6 lg:h-0.5 lg:bg-indigo-200"
+            />
+
+            <ol className="relative space-y-6 border-l-2 border-indigo-200 pl-6 lg:grid lg:grid-cols-5 lg:gap-5 lg:space-y-0 lg:border-l-0 lg:pl-0">
+              {journeyMilestones.map((milestone) => {
+                const Icon = milestone.icon;
+                return (
+                  <li key={milestone.title} className="relative">
+                    <div className="flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs">
+                      <div className="flex items-center gap-3 lg:flex-col lg:items-start">
+                        <span className="relative z-10 flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-indigo-600 text-white shadow-sm">
+                          <Icon className="h-5 w-5" />
+                        </span>
+                        <span className="rounded-md bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-600 lg:mt-3">
+                          {milestone.date}
+                        </span>
+                      </div>
+                      <h3 className="mt-3 text-base font-semibold text-slate-900">
+                        {milestone.title}
+                      </h3>
+                      <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
+                        {milestone.description}
+                      </p>
+                    </div>
+                  </li>
+                );
+              })}
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      {/* 8. Our Community Section */}
+      <section className="py-16 sm:py-20 lg:py-24">
+        <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+          <div className="space-y-5 lg:col-span-6">
+            <p className="text-xs font-semibold uppercase tracking-wider text-indigo-600">
+              Community
+            </p>
+            <h2 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
+              Collaboration That Keeps Momentum Alive
+            </h2>
+            <p className="text-base leading-relaxed text-slate-600">
+              Growth is easier when learners can compare notes, review
+              approaches, and ship group projects together.
+            </p>
+
+            <ul className="grid grid-cols-1 gap-2.5 text-sm text-slate-700 sm:grid-cols-2">
+              {communityHighlights.map((point) => (
+                <li key={point} className="flex items-start gap-2">
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-indigo-600" />
+                  <span>{point}</span>
+                </li>
+              ))}
+            </ul>
+
+            <div className="pt-2">
+              <Link
+                to="/contact"
+                className="inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-5 py-3 text-sm font-semibold text-white shadow-sm transition-colors duration-200 hover:bg-indigo-700"
+              >
+                <span>Become Part of Our Community</span>
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+            </div>
+          </div>
+
+          <div className="lg:col-span-6">
+            <div className="rounded-2xl border border-slate-200 bg-indigo-50/50 p-8">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-2xs">
+                  <Users className="h-6 w-6 text-indigo-600" />
+                  <h3 className="mt-3 text-sm font-semibold text-slate-900">
+                    Study Circles
+                  </h3>
+                  <p className="mt-1 text-xs text-slate-600">
+                    Shared problem-solving and accountability.
+                  </p>
+                </div>
+                <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-2xs">
+                  <GitBranch className="h-6 w-6 text-indigo-600" />
+                  <h3 className="mt-3 text-sm font-semibold text-slate-900">
+                    Team Repositories
+                  </h3>
+                  <p className="mt-1 text-xs text-slate-600">
+                    Collaborative PRs, reviews, and demos.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 9. Impact & Achievements Section */}
+      <section className="border-y border-slate-200 bg-slate-50 py-16 sm:py-20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-2xl text-center">
+            <p className="text-xs font-semibold uppercase tracking-wider text-indigo-600">
+              Impact &amp; Achievements
+            </p>
+            <h2 className="mt-2 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
+              Configurable Impact Placeholders
+            </h2>
+            <p className="mt-2 text-sm text-slate-500">
+              Values below are unverified placeholders (XX+) until official
+              metrics are added.
+            </p>
+          </div>
+
+          <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {impactStats.map((stat) => {
+              const Icon = stat.icon;
+              return (
+                <div
+                  key={stat.label}
+                  className="rounded-2xl border border-slate-200 bg-white p-6 text-center shadow-2xs"
+                >
+                  <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600">
+                    <Icon className="h-5 w-5" />
+                  </div>
+                  <p className="mt-4 text-3xl font-bold tracking-tight text-slate-900">
+                    {stat.value}
+                  </p>
+                  <p className="mt-1 text-sm font-medium text-slate-700">
+                    {stat.label}
+                  </p>
+                  <p className="mt-1 text-xs text-slate-400">{stat.note}</p>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* 10. Our Approach Section */}
+      <section className="py-16 sm:py-20 lg:py-24">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-2xl text-center">
+            <p className="text-xs font-semibold uppercase tracking-wider text-indigo-600">
+              Our Approach
+            </p>
+            <h2 className="mt-2 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
+              Four Stages of Growth
+            </h2>
+          </div>
+
+          <div className="relative mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            <div
+              aria-hidden="true"
+              className="hidden lg:block lg:absolute lg:left-12 lg:right-12 lg:top-10 lg:h-0.5 lg:bg-indigo-100"
+            />
+
+            {approachStages.map((stage) => {
+              const Icon = stage.icon;
+              return (
+                <div
+                  key={stage.title}
+                  className="relative rounded-2xl border border-slate-200 bg-white p-6 shadow-2xs transition-all duration-200 hover:border-indigo-200"
+                >
+                  <div className="flex items-center justify-between">
+                    <span className="relative z-10 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-indigo-600 text-sm font-bold text-white">
+                      {stage.step}
+                    </span>
+                    <Icon className="h-5 w-5 text-indigo-600" />
+                  </div>
+                  <h3 className="mt-5 text-lg font-semibold text-slate-900">
+                    {stage.title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                    {stage.description}
+                  </p>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* 11. Frequently Asked Questions (FAQ) */}
+      <section className="border-t border-slate-200 bg-slate-50 py-16 sm:py-20 lg:py-24">
+        <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+          <div className="text-center">
+            <p className="text-xs font-semibold uppercase tracking-wider text-indigo-600">
+              FAQ
+            </p>
+            <h2 className="mt-2 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
+              Frequently Asked Questions
+            </h2>
+          </div>
+
+          <div className="mt-10 space-y-3">
+            {faqs.map((faq, index) => {
+              const isOpen = openFaqIndex === index;
+              const panelId = `about-faq-panel-${index}`;
+              return (
+                <div
+                  key={faq.question}
+                  className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-2xs"
+                >
+                  <button
+                    type="button"
+                    onClick={() => toggleFaq(index)}
+                    aria-expanded={isOpen}
+                    aria-controls={panelId}
+                    className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left text-sm font-semibold text-slate-900 transition-colors hover:bg-slate-50 sm:text-base"
+                  >
+                    <span>{faq.question}</span>
+                    {isOpen ? (
+                      <ChevronUp className="h-5 w-5 shrink-0 text-indigo-600" />
+                    ) : (
+                      <ChevronDown className="h-5 w-5 shrink-0 text-indigo-600" />
+                    )}
+                  </button>
+
+                  <div
+                    id={panelId}
+                    className={`grid transition-all duration-300 ease-in-out ${
+                      isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
+                    }`}
+                  >
+                    <div className="overflow-hidden">
+                      <p className="border-t border-slate-100 px-5 py-4 text-sm leading-relaxed text-slate-600">
+                        {faq.answer}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* 12. Final CTA Section */}
+      <section className="px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
+        <div className="mx-auto max-w-7xl overflow-hidden rounded-3xl bg-gradient-to-r from-indigo-700 via-indigo-600 to-slate-900 px-6 py-14 text-white shadow-md sm:px-12 lg:py-16">
+          <div className="flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-center">
+            <div className="max-w-2xl space-y-3">
+              <p className="text-xs font-semibold uppercase tracking-wider text-indigo-200">
+                Get Involved
+              </p>
+              <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
+                Be Part of Something Bigger.
+              </h2>
+              <p className="text-base leading-relaxed text-indigo-100">
+                Learn new skills, collaborate on practical builds, innovate
+                with peers, and grow alongside a supportive technology
+                community.
+              </p>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-3.5">
+              <Link
+                to="/contact"
+                className="inline-flex items-center gap-2 rounded-xl bg-white px-6 py-3.5 text-sm font-semibold text-indigo-700 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-indigo-50 focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-indigo-700"
+              >
+                <span>Join Our Community</span>
+                <ArrowUpRight className="h-4 w-4" />
+              </Link>
+
+              <Link
+                to="/programs"
+                className="inline-flex items-center gap-2 rounded-xl border border-white/30 bg-white/10 px-6 py-3.5 text-sm font-semibold text-white transition-all duration-200 hover:bg-white/20 focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-indigo-700"
+              >
+                <span>Explore Programs</span>
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  );
+};
+
+export default About;
